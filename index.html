@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income , Expense Calculate </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        body{
+            background-color: rgb(55, 54, 54);
+        }
+        .container{
+            width: 90%;
+            margin-left: 5%;
+            background-color: white;
+        }
+        .container h1{
+            padding: 1rem;
+        }
+        .outer{
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .left{
+            width: 400px;
+        }
+        .inputform{
+            background-color: whitesmoke;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 7px 7px 7px rgb(103, 169, 202);
+        }
+        .row{
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        .row label{
+            width: 30%;
+        }
+        .row input{
+            width: 65%;
+            height: 1.7rem;
+            border: 1px solid rgb(164, 164, 165);
+            border-radius: 7px;
+        }
+        .buttonDiv{
+            display: flex;
+        }
+        button{
+            margin: auto;
+            height: 2rem;
+            width: 8rem;
+            color: white;
+            font-size: 1rem;
+            border-radius: 8px;
+            
+        }
+        #btnincome{
+            background-color: teal;
+        }
+        #btnexpense{
+            background-color: crimson;
+        }
+
+        .incomeInput{
+            color: teal;
+        }
+        .expenseinput{
+            color: crimson;
+        }
+        .right{
+            width: 900px;
+            margin-left: 2rem;
+        }
+        .totaldiv{
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            background-color: whitesmoke;
+            padding: 1rem 0.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 7px 7px 7px rgb(103, 169, 202);
+        }
+        .total{
+            flex-grow: 1;
+        }
+        .totalheader{
+            color: darkblue;
+        }
+        .all{
+            margin-bottom: 2rem;
+        }
+        .all .row div{
+            width: 100%;
+        }
+        .all button{
+            width: 2rem;
+            background-color: crimson;
+        }
+        .allincome h2{
+            color: teal;
+            font-variant: small-caps;
+        }
+        .header{
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .data{
+            font-size: 1.2rem;
+        }
+        .allexpense h2{
+            color: crimson;
+            font-variant: small-caps;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Income, Expense Project</h1>
+    <div class="outer">        
+        <div class="left">
+            <div class="incomeInput inputform">
+                <h2>Insert Income</h2>
+                <div class="row">
+                    <label for="">Name</label>
+                    <input type="text" id="incomeName" >
+                </div>
+                <div class="row">
+                    <label for="">Amount</label>
+                    <input type="number" id="incomeAmount">
+                </div>
+                <div class="row">
+                    <label for="">Date</label>
+                    <input type="text" name="" id="incomeDate" placeholder="Date" onfocus="(this.type = 'date')">
+                </div>
+                <div class="buttonDiv">
+                    <button id="btnincome" onclick="btnIncomeClick()">Insert Income</button>
+                </div>
+            </div>
+            
+            <div class="expenseinput inputform">
+                <h2>Insert Expense</h2>
+                <div class="row">
+                    <label for="">Name</label>
+                    <input type="text" id="expenseName">
+                </div>
+                <div class="row">
+                    <label for="">Amount</label>
+                    <input type="number" id="expenseAmount">
+                </div>
+                <div class="row">
+                    <label for="">Date</label>
+                    <input type="date" name="" id="expenseDate">
+                </div>
+                <div class="buttonDiv">
+                    <button id="btnexpense" onclick="btnExpenseClick()">Insert Expense</button>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+            <div class="totaldiv">
+                <div class="row totalheader">
+                    <div class="total"><i class="bi bi-plus-square-fill"></i><i class="bi bi-currency-dollar"></i></div>
+                    <div class="total"><i class="bi bi-dash-square-fill"></i><i class="bi bi-currency-dollar"></i></div>
+                    <div class="total">Balance <i class="bi bi-currency-dollar"></i></div>
+                 </div>
+                <div class="row totaldata">
+                    <div class="total" id="itotal">0</div>
+                    <div class="total" id="etotal">0</div>
+                    <div class="total" id="balance">0</div>
+                </div>
+            </div>
+            <div class="allincome all" id="allincome">
+                <h2>All Incomes</h2>
+                <div class="row header">
+                    <div>Income Name</div>
+                    <div>Date</div>
+                    <div>Amount</div>
+                    <div>Manage</div>
+                </div>
+                <!-- <div class="row data">
+                    <div>Salary</div>
+                    <div>2021-7-6</div>
+                    <div>10000</div>
+                    <div>
+                        <button><i class="bi bi-pencil-square"></i></button>
+                        <button><i class="bi bi-trash3-fill"></i></button>
+                    </div>
+                </div> -->
+            </div>
+
+            <div class="allexpense all" id="allexpense">
+                <h2>All Expense</h2>
+                <div class="row header">
+                    <div>Expense Name</div>
+                    <div>Date</div>
+                    <div>Amount</div>
+                    <div>Manage</div>
+                </div>
+                <!-- <div class="row data">
+                    <div>Salary</div>
+                    <div>2021-7-6</div>
+                    <div>10000</div>
+                    <div>
+                        <button><i class="bi bi-pencil-square"></i></button>
+                        <button><i class="bi bi-trash3-fill"></i></button>
+                    </div>
+                </div> -->
+            </div>
+            <div>
+                Expense total
+            </div>
+        </div>
+    </div>
+    </div>
+    <script>
+        let editDiv;
+        let btnIncomeClick = () =>{
+             if (btnincome.innerHTML == "Insert Income"){
+                addIncome();
+             }else{
+                updateIncome();
+             }
+        }
+        let btnExpenseClick = () =>{
+            if (btnexpense.innerHTML == "Insert Expense"){
+                addExpense();
+            }else{
+                updateExpense();
+            }
+        }
+
+        let addIncome = () =>{
+           
+             let name = incomeName.value;
+             let amt =+ incomeAmount.value;
+             let d = incomeDate.value;
+
+             let outDiv = document.createElement("div");
+             outDiv.classList.add("row","data");
+
+             let nDiv = document.createElement("div");
+             nDiv.innerHTML = name;
+
+             let dDiv = document.createElement("div");
+             dDiv.innerHTML = d;
+
+             let amtDiv = document.createElement("div");
+             amtDiv.innerHTML = amt;
+
+             let btnDiv = document.createElement("div");
+             btnDiv.innerHTML = `<button onclick="editIncome(this)"><i class="bi bi-pencil-square"></i></button>`;
+             btnDiv.innerHTML += `<button onclick="deleteIncome(this)"><i class="bi bi-trash3-fill"></i></button>`;
+
+             outDiv.append(nDiv,dDiv,amtDiv,btnDiv);
+
+            allincome.append(outDiv);
+
+            //  sum to total 
+             let itvalue =+ itotal.innerHTML;
+             itvalue += amt;
+             itotal.innerHTML = itvalue;
+
+            //  sum to balance 
+            let bv =+ balance.innerHTML;
+            bv += amt;
+            balance.innerHTML = bv;
+
+            incomeName.value = "";
+            incomeAmount.value = "";
+            incomeDate.value = "";
+             
+        }
+        let updateIncome = () =>{
+            let name = incomeName.value;
+             let amt =+ incomeAmount.value;
+             let d = incomeDate.value;
+
+             let arr = editDiv.children;
+            let oldamt =+ arr[2].innerHTML;
+
+            let itvalue =+ itotal.innerHTML;
+            itvalue -= oldamt;
+            itvalue += amt;
+            itotal.innerHTML = itvalue;
+
+            let b = balance.innerHTML;
+            b -= oldamt;
+            b += amt;
+            balance.innerHTML = b;
+
+             arr[0].innerHTML = name;
+             arr[1].innerHTML = d;
+             arr[2].innerHTML = amt;
+        }
+
+        let addExpense = () =>{
+             let name = expenseName.value;
+             let amt =+ expenseAmount.value;
+             let d = expenseDate.value;
+
+             let outDiv = document.createElement("div");
+             outDiv.classList.add("row","data");
+
+             let nDiv = document.createElement("div");
+             nDiv.innerHTML = name;
+
+             let dDiv = document.createElement("div");
+             dDiv.innerHTML = d;
+
+             let amtDiv = document.createElement("div");
+             amtDiv.innerHTML = amt;
+
+             let btnDiv = document.createElement("div");
+             btnDiv.innerHTML = `<button onclick="editExpense(this)"><i class="bi bi-pencil-square"></i></button>`;
+             btnDiv.innerHTML += `<button onclick="deleteExpense(this)"><i class="bi bi-trash3-fill"></i></button>`;
+
+             outDiv.append(nDiv,dDiv,amtDiv,btnDiv);
+
+            allexpense.append(outDiv);
+
+            //  sum to total 
+             let etvalue =+ etotal.innerHTML;
+             etvalue += amt;
+             etotal.innerHTML = etvalue;
+
+            //  sum to balance 
+            let bv =+ balance.innerHTML;
+            bv -= amt;
+            balance.innerHTML = bv;
+
+            expenseName.value = "";
+            expenseAmount.value = "";
+            expenseDate.value = "";
+             
+        }
+
+        let updateExpense = () =>{
+            let name = expenseName.value;
+            let amt =+ expenseAmount.value;
+            let d = expenseDate.value;
+
+            let arr = editDiv.children;
+            let oldamt =+ arr[2].innerHTML;
+
+            let itvalue =+ etotal.innerHTML;
+            itvalue -= oldamt;
+            itvalue += amt;
+            etotal.innerHTML = itvalue;
+
+            let b =+ balance.innerHTML;
+            b += oldamt;
+            b -= amt;
+            balance.innerHTML = b;
+
+            arr[0].innerHTML = name;
+            arr[1].innerHTML = d;
+            arr[2].innerHTML = amt;
+
+            incomeName.value = "";
+            incomeAmount.value = "";
+            incomeDate.value = "";
+        }
+
+        let deleteIncome = (btn) =>{
+            let outDiv = btn.parentNode.parentNode;
+            allincome.removeChild(outDiv);
+
+            let arr = outDiv.children;
+            let amt =+ arr[2].innerHTML;
+
+            let itvalue =+ itotal.innerHTML;
+            itvalue -= amt;
+            itotal.innerHTML = itvalue;
+
+            let b =+ balance.innerHTML;
+            b -= amt;
+            balance.innerHTML = b;
+        }
+
+        let editIncome = (btn) =>{
+            let outDiv = btn.parentNode.parentNode;
+            editDiv = outDiv;
+            let arr = outDiv.children;
+
+            let n = arr[0].innerHTML;
+            let d = arr[1].innerHTML;
+            let amt =+ arr[2].innerHTML;
+
+            incomeName.value = n;
+            incomeDate.type = Text;
+            incomeDate.value = d;
+            incomeAmount.value = amt;
+
+            btnincome.innerHTML = "Update";
+        }
+
+        let deleteExpense = (btn) =>{
+            let outDiv = btn.parentNode.parentNode;
+            allexpense.removeChild(outDiv);
+
+            let arr = outDiv.children;
+            let amt =+ arr[2].innerHTML;
+
+            let itvalue =+ etotal.innerHTML;
+            itvalue -= amt;
+            etotal.innerHTML = itvalue;
+
+            let b =+ balance.innerHTML;
+            b += amt;
+            balance.innerHTML = b;
+
+        }
+        let editExpense = (btn) =>{
+            let outDiv = btn.parentNode.parentNode;
+            editDiv = outDiv;
+            let arr = outDiv.children;
+
+            let n = arr[0].innerHTML;
+            let d = arr[1].innerHTML;
+            let amt =+ arr[2].innerHTML;
+
+            expenseName.value = n;
+            expenseDate.type = Text;
+            expenseDate.value = d;
+            expenseAmount.value = amt;
+
+            btnexpense.innerHTML = "Update";
+        }
+    </script>
+</body>
+</html>
