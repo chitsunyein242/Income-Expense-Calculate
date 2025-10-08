@@ -1,0 +1,106 @@
+body{
+    background-color: rgb(55, 54, 54);
+}
+.container{
+    width: 90%;
+    margin-left: 5%;
+    background-color: white;
+}
+.container h1{
+    padding: 1rem;
+}
+.outer{
+    display: flex;
+    flex-wrap: wrap;
+}
+.left{
+    width: 400px;
+}
+.inputform{
+    background-color: whitesmoke;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 7px 7px 7px rgb(103, 169, 202);
+}
+.row{
+    display: flex;
+    margin-bottom: 1rem;
+}
+.row label{
+    width: 30%;
+}
+.row input{
+    width: 65%;
+    height: 1.7rem;
+    border: 1px solid rgb(164, 164, 165);
+    border-radius: 7px;
+}
+.buttonDiv{
+    display: flex;
+}
+button{
+    margin: auto;
+    height: 2rem;
+    width: 8rem;
+    color: white;
+    font-size: 1rem;
+    border-radius: 8px;
+    
+}
+#btnincome{
+    background-color: teal;
+}
+#btnexpense{
+    background-color: crimson;
+}
+
+.incomeInput{
+    color: teal;
+}
+.expenseinput{
+    color: crimson;
+}
+.right{
+    width: 900px;
+    margin-left: 2rem;
+}
+.totaldiv{
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    background-color: whitesmoke;
+    padding: 1rem 0.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 7px 7px 7px rgb(103, 169, 202);
+}
+.total{
+    flex-grow: 1;
+}
+.totalheader{
+    color: darkblue;
+}
+.all{
+    margin-bottom: 2rem;
+}
+.all .row div{
+    width: 100%;
+}
+.all button{
+    width: 2rem;
+    background-color: crimson;
+}
+.allincome h2{
+    color: teal;
+    font-variant: small-caps;
+}
+.header{
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+.data{
+    font-size: 1.2rem;
+}
+.allexpense h2{
+    color: crimson;
+    font-variant: small-caps;
+}
